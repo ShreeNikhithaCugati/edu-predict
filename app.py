@@ -21,8 +21,11 @@ st.set_page_config(
 # BEFORE importing database/authentication modules, because database.py reads
 # DB_PATH from the environment at import time.
 try:
-    for _key, _value in st.secrets.items():
-        os.environ.setdefault(_key, str(_value))
+    # Check quietly first: touching st.secrets when no secrets file exists makes
+    # Streamlit render a red "No secrets found" error in the UI.
+    if st.secrets.load_if_toml_exists():
+        for _key, _value in st.secrets.items():
+            os.environ.setdefault(_key, str(_value))
 except Exception:
     pass  # no secrets configured (e.g. local run with .env)
 
