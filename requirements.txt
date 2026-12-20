@@ -1,6 +1,7 @@
 # Core
 pandas==2.2.2
 numpy==1.26.4
+pyarrow==17.0.0
 
 # ML
 scikit-learn==1.5.2
